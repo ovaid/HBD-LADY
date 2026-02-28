@@ -1,0 +1,388 @@
+
+
+<!DOCTYPE html> 
+<html> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>For Dr. Aasifa Akber ❤️</title> 
+ 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet"> 
+ 
+<style> 
+body{ 
+margin:0; 
+padding:0; 
+background:black; 
+overflow:hidden; 
+color:gold; 
+font-family:'Poppins',sans-serif; 
+text-align:center;
+overflow-y:auto;
+} 
+ 
+/* NIGHT SKY STARS */ 
+.star{ 
+position:absolute; 
+width:2px; 
+height:2px; 
+background:white; 
+animation:twinkle 2s infinite alternate; 
+} 
+@keyframes twinkle{ 
+from{opacity:0.3;} 
+to{opacity:1;} 
+} 
+ 
+/* SHOOTING STAR */ 
+.shooting{ 
+position:absolute; 
+width:2px; 
+height:80px; 
+background:linear-gradient(white,transparent); 
+animation:shoot 5s linear infinite; 
+} 
+@keyframes shoot{ 
+0%{top:-100px;left:0;} 
+100%{top:100vh;left:100vw;} 
+} 
+ 
+/* COUNTDOWN */ 
+#countdown{ 
+position:fixed; 
+width:100%; 
+height:100%; 
+display:flex; 
+flex-direction:column; 
+justify-content:center; 
+align-items:center; 
+background:black; 
+z-index:9999; 
+} 
+#timer{font-size:35px;} 
+ 
+/* MAIN */ 
+.hidden{display:none;} 
+ 
+h1{ 
+font-family:'Playfair Display',serif; 
+font-size:38px; 
+animation:glow 2s infinite alternate; 
+} 
+@keyframes glow{ 
+from{text-shadow:0 0 10px gold;} 
+to{text-shadow:0 0 30px orange;} 
+} 
+ 
+#typeMessage{ 
+width:85%; 
+margin:auto; 
+margin-top:20px; 
+min-height:50px; 
+font-size:18px; 
+} 
+ 
+/* ECG */ 
+.ecg{ 
+width:250px; 
+height:60px; 
+margin:20px auto; 
+border-top:2px solid red; 
+animation:beat 1.5s infinite; 
+} 
+@keyframes beat{ 
+0%{transform:scaleX(1);} 
+50%{transform:scaleX(1.4);} 
+100%{transform:scaleX(1);} 
+} 
+ 
+/* ROSE PETALS */ 
+.petal{ 
+position:absolute; 
+width:10px; 
+height:10px; 
+background:pink; 
+border-radius:50%; 
+opacity:0.7; 
+animation:fall linear infinite; 
+} 
+@keyframes fall{ 
+0%{transform:translateY(-10vh) rotate(0);} 
+100%{transform:translateY(110vh) rotate(360deg);} 
+} 
+ 
+/* FIREWORK */ 
+.firework{ 
+position:absolute; 
+width:4px; 
+height:4px; 
+background:gold; 
+border-radius:50%; 
+animation:explode 1s ease-out forwards; 
+} 
+@keyframes explode{ 
+0%{transform:translate(0,0);} 
+100%{transform:translate(var(--x),var(--y));opacity:0;} 
+} 
+ 
+button{ 
+padding:10px 20px; 
+border:none; 
+border-radius:20px; 
+background:gold; 
+color:black; 
+margin-top:20px; 
+cursor:pointer; 
+} 
+ 
+img{ 
+width:200px; 
+border-radius:20px; 
+box-shadow:0 0 20px gold; 
+margin-top:15px; 
+} 
+</style> 
+</head> 
+ 
+<body> 
+ 
+<div id="countdown"> 
+<h1>A Special Moment is Waiting...</h1> 
+<div id="timer"></div> 
+</div> 
+ 
+<div class="shooting"></div> 
+ 
+<div id="main" class="hidden"> 
+<h1>Dr. Aasifa Akber ❤️</h1> 
+ 
+<div id="typeMessage"></div> 
+ 
+<div class="ecg"></div> 
+ 
+<img src="https://img.freepik.com/premium-photo/happy-birthday-card-with-flowers-assortment_1112329-42340.jpg"> 
+ 
+<p style="width:85%;margin:auto;margin-top:20px;"> 
+Happy Birthday, My Love.   
+Even if I made mistakes,   
+my heart never stopped choosing you.   
+ 
+In every lifetime, every version,   
+you are my forever.   
+ 
+Please forgive me.   
+I love you beyond code, beyond logic, beyond time. ❤️ 
+I remember the day we met, and I promised myself I would always make you happy. I failed that promise recently, and the guilt is eating me alive. I’m so sorry. Can you forgive the man who still loves you more than life itself?
+</p> 
+ 
+<button onclick="finalQuestion()">Will You Always Stay With Me? 💍</button> 
+ 
+<div id="answer" style="margin-top:20px;font-size:20px;"></div> 
+ 
+<audio id="voice" autoplay> 
+<source src="voice.mp3" type="audio/mpeg"> 
+</audio> 
+ 
+</div> 
+ 
+<script> 
+ 
+var birthday=new Date("March 03, 2026 00:00:00").getTime(); 
+ 
+var x=setInterval(function(){ 
+var now=new Date().getTime(); 
+var distance=birthday-now; 
+ 
+var hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60)); 
+var minutes=Math.floor((distance%(1000*60*60))/(1000*60)); 
+var seconds=Math.floor((distance%(1000*60))/1000); 
+ 
+document.getElementById("timer").innerHTML= 
+hours+"h "+minutes+"m "+seconds+"s "; 
+ 
+if(distance<0){ 
+clearInterval(x); 
+document.getElementById("countdown").style.display="none"; 
+document.getElementById("main").classList.remove("hidden"); 
+fireworks(); 
+} 
+},1000); 
+ 
+let text="Midnight is here... and so is my heart for you ❤️ "; 
+let i=0; 
+function typeWriter(){ 
+if(i<text.length){ 
+document.getElementById("typeMessage").innerHTML+=text.charAt(i); 
+i++; 
+setTimeout(typeWriter,50); 
+} 
+} 
+setTimeout(typeWriter,1000); 
+ 
+function fireworks(){ 
+for(let i=0;i<60;i++){ 
+let fw=document.createElement("div"); 
+fw.className="firework"; 
+fw.style.left=Math.random()*window.innerWidth+"px"; 
+fw.style.top=Math.random()*window.innerHeight+"px"; 
+fw.style.setProperty('--x',(Math.random()*300-150)+'px'); 
+fw.style.setProperty('--y',(Math.random()*300-150)+'px'); 
+document.body.appendChild(fw); 
+setTimeout(()=>fw.remove(),1000); 
+} 
+} 
+ 
+function finalQuestion(){ 
+    let ans = document.getElementById("answer");
+    ans.style.display = "block";
+
+    ans.innerHTML = `
+    I promise to love you better every single day. ❤️ <br><br>
+    Happiest Birthday. ❤️<br><br>
+
+    When I see someone else looking at you,<br>
+    something inside me tightens.<br><br>
+
+    Not because I don’t trust you —<br>
+    but because they don’t understand<br>
+    what they’re looking at.<br><br>
+
+    They see beauty.<br>
+    I see mine.<br><br>
+
+    When I pull you closer in public,<br>
+    my hand firm on your waist,<br>
+    it’s not for show.<br><br>
+
+    It’s a reminder.<br>
+    To them.<br>
+    To the world.<br>
+    And maybe even to you.<br><br>
+
+    You’re with me.<br><br>
+
+    When you smile at someone a little too long,<br>
+    I lean down to your ear,<br>
+    my voice low, controlled —<br><br>
+
+    <i>“Careful… you’re mine.”</i><br><br>
+
+    And the way your breath catches?<br>
+    That’s my favorite part.<br><br>
+
+    When we’re alone,<br>
+    that jealousy doesn’t disappear.<br>
+    It transforms.<br><br>
+
+    My hands move slower.<br>
+    Stronger.<br>
+    More deliberate.<br><br>
+
+    I lift your chin,<br>
+    not gently this time —<br>
+    just enough to make your pulse race.<br><br>
+
+    <i>“Look at me.”</i><br><br>
+
+    Because when you look at me like that —<br>
+    soft, slightly nervous, slightly excited —<br>
+    I don’t want the world.<br><br>
+
+    I want you.<br><br>
+
+    All of you.<br><br>
+
+    When I kiss you, it’s not sweet.<br>
+    It’s claiming.<br>
+    It’s the kind of kiss that says<br>
+    <i>“I don’t share.”</i><br><br>
+
+    My fingers press into your hips,<br>
+    pulling you flush against me,<br>
+    so you can feel exactly<br>
+    what you do to me.<br><br>
+
+    And when you try to tease,<br>
+    try to test me,<br>
+    try to act innocent —<br><br>
+
+    I lean closer,<br>
+    voice darker now,<br><br>
+
+    <i>“Don’t pretend you don’t like this.”</i><br><br>
+
+    Because you do.<br><br>
+
+    You like when I get protective.<br>
+    You like when my jaw tightens.<br>
+    You like when my grip says<br>
+    I’m not losing you to anyone.<br><br>
+
+    But here’s the secret —<br><br>
+
+    It’s not anger.<br>
+    It’s fear disguised as dominance.<br><br>
+
+    Because losing you?<br>
+    That would break me.<br><br>
+
+    So instead,<br>
+    I hold you tighter.<br>
+    Kiss you deeper.<br>
+    Claim you louder.<br><br>
+
+    Not because I own you.<br>
+    But because I choose you.<br>
+    And I want the world to know<br>
+    you chose me too.<br><br>
+   and yes ------------ 
+   <hr>
+   You’re not a possession.<br><br>
+
+You’re my soft place to land.<br>
+My calm after every storm.<br>
+My warm little world.<br><br>
+
+Your shy smile is my favorite sight.<br>
+Your chubby cheeks are my sweetest comfort.<br>
+Your emotional heart is my greatest blessing.<br><br>
+
+I don’t want to own you.<br>
+I just want to hold you.<br><br>
+
+Today is your birthday,<br>
+but I’m the lucky one.<br><br>
+
+Because I get to love you.<br><br>
+
+<b>Happy Birthday, my gentle, beautiful girl. ❤️</b><br><br>
+
+<hr>
+<b style="float:right;">With all my heart,<br>Ovaid.</b>
+    `;
+
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+}
+for(let i=0;i<100;i++){ 
+let s=document.createElement("div"); 
+s.className="star"; 
+s.style.left=Math.random()*100+"%"; 
+s.style.top=Math.random()*100+"%"; 
+document.body.appendChild(s); 
+} 
+ 
+for(let i=0;i<30;i++){ 
+let p=document.createElement("div"); 
+p.className="petal"; 
+p.style.left=Math.random()*100+"%"; 
+p.style.animationDuration=(5+Math.random()*5)+"s"; 
+document.body.appendChild(p); 
+} 
+ 
+</script> 
+ 
+</body> 
+</html> 
